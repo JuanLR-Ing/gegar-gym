@@ -12,8 +12,8 @@ require __DIR__.'/settings.php';
 
 Route::get('/gegar-login', function () {
     return view('auth.login');
-});
+})->middleware('guest')->name('gegar.login');
 
 Route::get('/gegar-inicio', function () {
     return view('inicio');
-})->name('gegar.inicio');
+})->middleware('auth')->name('gegar.inicio');

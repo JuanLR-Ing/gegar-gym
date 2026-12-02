@@ -13,26 +13,76 @@ use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
      */
-    public function register(): void
-    {
-        //
-    }
+public function register(): void
+{
+    $this->app->instance(
+        \Laravel\Fortify\Contracts\LogoutResponse::class,
+        new class implements \Laravel\Fortify\Contracts\LogoutResponse {
+            public function toResponse($request)
+            {
+                return redirect('/gegar-login');
+            }
+        }
+    );
+}
 
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
-        $this->configureActions();
-        $this->configureViews();
-        $this->configureRateLimiting();
-    }
+
+public function boot(): void
+{
+    $this->configureActions();
+    $this->configureViews();
+    $this->configureRateLimiting();
+
+    Fortify::authenticateUsing(function (Request $request) {
+
+        $username = $request->input('username');
+        $password = $request->input('password');
+
+        if (preg_match('/\s/u', $username)) {
+            throw ValidationException::withMessages([
+                'username' => 'El nombre de usuario no puede contener espacios.',
+            ]);
+        }
+
+        if (! preg_match('/\A[A-Za-z0-9]+\z/', $username)) {
+            throw ValidationException::withMessages([
+                'username' => 'El nombre de usuario solo puede contener letras y números.',
+            ]);
+        }
+
+        if (strlen($username) < 4 || strlen($username) > 30) {
+            throw ValidationException::withMessages([
+                'username' => 'El nombre de usuario debe tener entre 4 y 30 caracteres.',
+            ]);
+        }
+
+        $user = User::where('username', $username)->first();
+
+        if (
+            $user === null ||
+            $user->username !== $username ||
+            $user->username !== 'Camila' ||
+            ! Hash::check($password, $user->password)
+        ) {
+            return null;
+        }
+
+        return $user;
+    });
+}
+
 
     /**
      * Configure Fortify actions.
@@ -48,10 +98,7 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureViews(): void
     {
-        Fortify::loginView(fn (Request $request) => Inertia::render('auth/login', [
-            'canResetPassword' => Features::enabled(Features::resetPasswords()),
-            'status' => $request->session()->get('status'),
-        ]));
+    Fortify::loginView(fn () => redirect()->route('gegar.login'));
 
         Fortify::resetPasswordView(fn (Request $request) => Inertia::render('auth/reset-password', [
             'email' => $request->email,
