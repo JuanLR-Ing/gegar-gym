@@ -409,3 +409,269 @@ body {
     font-size: 14px;
     color: #64748b;
 }
+/* MODULO DE CLIENTES */
+
+.clientes-modulo {
+    padding: 24px;
+    color: #17253a;
+}
+
+.clientes-modulo .clientes-buscador {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.clientes-modulo .clientes-campo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 180px;
+    gap: 8px;
+}
+
+.clientes-modulo label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.clientes-modulo input,
+.clientes-modulo select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #17253a;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.clientes-modulo input:focus,
+.clientes-modulo select:focus {
+    outline: 2px solid #ff7119;
+    outline-offset: 1px;
+}
+
+.clientes-modulo .clientes-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.clientes-modulo .principal {
+    background-color: #ff7119;
+    color: #17253a;
+}
+
+.clientes-modulo .secundario {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    color: #17253a;
+}
+
+.clientes-modulo .peligro {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.clientes-modulo .reactivar {
+    background-color: #15803d;
+    color: #ffffff;
+}
+
+.clientes-modulo .clientes-btn:hover {
+    filter: brightness(0.93);
+}
+
+.clientes-modulo .clientes-tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #d8dfe5;
+    border-radius: 8px;
+}
+
+.clientes-modulo .clientes-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.clientes-modulo .clientes-tabla th {
+    background-color: #17253a;
+    color: #ffffff;
+    padding: 14px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.clientes-modulo .clientes-tabla td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e8edf1;
+}
+
+.clientes-modulo .clientes-tabla tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.clientes-modulo .clientes-acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.clientes-modulo .clientes-acciones form {
+    margin: 0;
+}
+
+.clientes-modulo .clientes-estado {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.clientes-modulo .activo {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.clientes-modulo .inactivo {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.clientes-modulo .clientes-vacio {
+    text-align: center;
+    padding: 32px;
+    color: #64748b;
+}
+
+.clientes-modulo .clientes-paginacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.clientes-modulo .clientes-exito {
+    background-color: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.clientes-modulo .clientes-error {
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.clientes-modulo .clientes-error p {
+    margin: 5px 0;
+}
+/* FORMULARIOS DEL MODULO CLIENTES */
+
+.clientes-modulo .clientes-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.clientes-modulo .campo-completo {
+    grid-column: 1 / -1;
+}
+
+.clientes-modulo .clientes-informacion {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px;
+    background-color: #f8fafc;
+    border: 1px solid #d8dfe5;
+    border-radius: 8px;
+}
+
+.clientes-modulo .clientes-informacion p {
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.clientes-modulo .clientes-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #d8dfe5;
+}
+
+@media (max-width: 1000px) {
+    .clientes-modulo .clientes-formulario,
+    .clientes-modulo .clientes-informacion {
+        grid-template-columns: 1fr;
+    }
+
+    .clientes-modulo .clientes-campo {
+        min-width: 0;
+    }
+}
+/* CAMPOS NO EDITABLES DE CLIENTES */
+
+.clientes-modulo input.clientes-solo-lectura {
+    background-color: #e8edf1;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.contenedor-navegacion .submenu a.opcion-submenu {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.4;
+    border-radius: 6px;
+    text-align: left;
+    text-decoration: none;
+}
+
+.contenedor-navegacion .submenu a.opcion-submenu:hover {
+    background-color: #263850;
+}
+
+.contenedor-navegacion .submenu a.opcion-submenu.seleccionado {
+    background-color: #ff7119;
+    color: #ffffff;
+}
+
+.clientes-modulo .clientes-descripcion {
+    margin: 0 0 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.clientes-modulo[hidden] {
+    display: none;
+}
