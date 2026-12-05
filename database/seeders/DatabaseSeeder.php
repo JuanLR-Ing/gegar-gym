@@ -10,16 +10,32 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (! app()->environment('local')) {
+            $this->command?->warn('Seeder exclusivo del entorno local.');
+            return;
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $password = $this->command?->secret(
+            'Ingrese la contraseña de Camila'
+        );
+
+        if (! is_string($password) || $password === '') {
+            throw new \RuntimeException('La contraseña es obligatoria.');
+        }
+
+        $user = User::firstOrNew([
+            'username' => 'Camila',
         ]);
+
+        $user->fill([
+            'name' => 'Camila',
+            'email' => 'camila@example.com',
+            'password' => $password,
+        ]);
+
+        $user->email_verified_at = now();
+        $user->save();
     }
 }
