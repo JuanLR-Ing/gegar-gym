@@ -29,7 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
     $middleware->web(append: [
-    \App\Http\Middleware\RestrictDemoAccess::class,
+    \App\Http\Middleware\RedirigirRutasDePlantilla::class,
     HandleAppearance::class,
     HandleInertiaRequests::class,
     AddLinkHeadersForPreloadedAssets::class,

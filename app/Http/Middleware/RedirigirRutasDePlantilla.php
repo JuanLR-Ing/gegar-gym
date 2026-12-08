@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-class RestrictDemoAccess
+class RedirigirRutasDePlantilla
 {
     public function handle(
         Request $request,
