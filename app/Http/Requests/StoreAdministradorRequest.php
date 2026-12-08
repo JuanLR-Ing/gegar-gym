@@ -56,8 +56,9 @@ class StoreAdministradorRequest extends FormRequest
                 'bail',
                 'required',
                 'string',
-                'max:30',
-                Rule::unique('users', 'numero_documento'),
+                'regex:/\A[0-9]+\z/',
+                'max:10',
+            Rule::unique('users', 'numero_documento'),
             ],
 
             'telefono' => [
@@ -113,8 +114,11 @@ class StoreAdministradorRequest extends FormRequest
             'username.unique' =>
                 'El nombre de usuario ya está registrado.',
 
+            'numero_documento.regex' =>
+                'El número de identificación solo puede contener números.',
+
             'numero_documento.max' =>
-                'El número de identificación no puede superar los 30 caracteres.',
+                'El número de identificación no puede superar los 10 dígitos.',
 
             'numero_documento.unique' =>
                 'El número de identificación ya está registrado.',

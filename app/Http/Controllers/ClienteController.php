@@ -95,10 +95,11 @@ class ClienteController extends Controller
             ],
 
             'numero_documento' => [
+                'bail',
                 'required',
                 'string',
                 'regex:/\A[0-9]+\z/',
-                'max:30',
+                'max:10',
                 'unique:clientes,numero_documento',
             ],
 
@@ -127,6 +128,9 @@ class ClienteController extends Controller
 
             'numero_documento.regex' =>
                 'El número de documento solo puede contener números.',
+
+            'numero_documento.max' =>
+                'El número de documento no puede superar los 10 dígitos.',
 
             'numero_documento.unique' =>
                 'Ya existe un cliente registrado con ese número de documento.',

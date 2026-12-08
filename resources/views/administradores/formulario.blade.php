@@ -68,15 +68,19 @@
             Número de identificación *
         </label>
 
-        <input
-            type="text"
-            name="numero_documento"
-            id="numero_documento"
-            value="{{ old('numero_documento') }}"
-            placeholder="Ingrese el número de identificación"
-            maxlength="30"
-            required
-        >
+    <input
+        type="text"
+        name="numero_documento"
+        id="numero_documento"
+        value="{{ old('numero_documento') }}"
+        placeholder="Ingrese el número de identificación"
+        inputmode="numeric"
+        maxlength="10"
+        pattern="[0-9]{1,10}"
+        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+        title="Ingrese únicamente números, máximo 10 dígitos."
+        required
+    >
 
     </div>
 
