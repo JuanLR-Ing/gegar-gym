@@ -16,9 +16,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trimStrings(except: [
-        fn (Request $request) => $request->is('login')
-        && $request->isMethod('post'),
-    ]);
+    fn (Request $request) => $request->is(
+        'login',
+        'administradores',
+        'administradores/registro-inicial'
+    ) && $request->isMethod('post'),
+        ]);
         $middleware->redirectTo(
         guests: '/gegar-login',
         users: '/gegar-inicio',

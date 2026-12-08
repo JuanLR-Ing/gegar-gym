@@ -23,6 +23,21 @@
 
 
 
+@if (session('success'))
+
+    <div role="status"
+         style="background: #dcfce7;
+                color: #166534;
+                padding: 12px;
+                border-radius: 8px;
+                margin-bottom: 20px;">
+
+        {{ session('success') }}
+
+    </div>
+
+@endif
+
 <form class="formulario" id="formulario-login"
       method="POST" action="{{ route('login.store') }}" novalidate>
 
@@ -91,12 +106,30 @@
             </button>
         </div>
     </div>
+<a href="#">¿Olvidó su contraseña?</a>
 
-    <a href="#">¿Olvidó su contraseña?</a>
-
-    <button type="submit">Iniciar sesión</button>
+<button type="submit">Iniciar sesión</button>
 
 </form>
+
+@if ($registroInicialDisponible ?? false)
+
+    <div style="margin-top: 20px;">
+
+        <p style="color: #64748b; font-size: 14px;">
+            No existen administradores registrados.
+        </p>
+
+        <a href="{{ route('administradores.inicial.create') }}"
+           style="color: #17253a; font-weight: bold;">
+
+            Crear primer administrador
+
+        </a>
+
+    </div>
+
+@endif
 
 <script>
     const formulario = document.getElementById('formulario-login');

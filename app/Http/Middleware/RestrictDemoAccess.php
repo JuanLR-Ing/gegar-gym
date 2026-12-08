@@ -9,17 +9,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RestrictDemoAccess
 {
-    public function handle(Request $request, Closure $next): Response
-    {
-        if (Auth::check() && Auth::user()->username !== 'Camila') {
-            Auth::logout();
-
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()->route('gegar.login');
-        }
-
+    public function handle(
+        Request $request,
+        Closure $next
+    ): Response {
         if ($request->routeIs(
             'register',
             'register.store',
@@ -27,9 +20,12 @@ class RestrictDemoAccess
             'password.email',
             'password.reset',
             'password.update',
+            'verification.*',
             'passkey.*',
             'well-known.passkeys',
             'user-password.update',
+            'profile.edit',
+            'profile.update',
             'profile.destroy'
         )) {
             return redirect()->route(

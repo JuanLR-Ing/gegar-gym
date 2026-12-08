@@ -293,25 +293,12 @@
         });
 
     document.getElementById('crear-admin')
-        .addEventListener('click', function () {
+    .addEventListener('click', function () {
 
-            limpiarSeleccionMenu();
+        window.location.href =
+            @json(route('administradores.create'));
 
-            document.querySelectorAll('.modulo[open]')
-                .forEach(function (modulo) {
-
-                    modulo.open = false;
-
-                });
-
-            document.querySelector('.ubicacion span').textContent =
-                'Crear usuario administrador';
-
-            document.getElementById('menu-usuario').open = false;
-
-            ocultarContenidoActual();
-
-        });
+    });
 
 </script>
 

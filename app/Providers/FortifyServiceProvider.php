@@ -70,14 +70,13 @@ public function boot(): void
 
         $user = User::where('username', $username)->first();
 
-        if (
-            $user === null ||
-            $user->username !== $username ||
-            $user->username !== 'Camila' ||
-            ! Hash::check($password, $user->password)
-        ) {
-            return null;
-        }
+    if (
+        $user === null ||
+    $user->username !== $username ||
+    ! Hash::check($password, $user->password)
+    ) {
+    return null;
+    }
 
         return $user;
     });
