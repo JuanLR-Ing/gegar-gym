@@ -68,6 +68,11 @@ main {
     font-weight: bold;
     padding: 20px;
     border-radius: 8px;
+    cursor: pointer;
+}
+
+.formulario button:hover{
+    filter: brightness(0.93);
 }
 
 .campo-password button {
@@ -77,6 +82,7 @@ main {
     place-items: center;
     cursor: pointer;
 }
+
 
 .campo {
     display: grid;
